@@ -23,6 +23,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/client";
 import { Logo } from "./Logo";
+import { CreateClassModal } from "./CreateClassModal";
 import { Avatar, Button, Input, Modal } from "./ui";
 
 type NavItem = { href: string; label: string; icon: typeof House; badge?: number; exact?: boolean };
@@ -225,9 +226,6 @@ function ClassSwitcher({ classes, classId }: { classes: { id: string; name: stri
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [creating, setCreating] = useState(false);
-  const [name, setName] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [created, setCreated] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const cur = classes.find((c) => c.id === classId) ?? classes[0];
   useEffect(() => {
@@ -240,26 +238,21 @@ function ClassSwitcher({ classes, classId }: { classes: { id: string; name: stri
     setOpen(false);
     router.refresh();
   };
-  const create = async () => {
-    setBusy(true);
-    try {
-      const r = await api<{ id: string; joinCode: string }>("/api/teacher/classes", { name, subject: "Computer Science" });
-      setCreated(r.joinCode);
-      document.cookie = `mentora_class=${r.id}; path=/; max-age=2592000; samesite=lax`;
-      router.refresh();
-    } finally {
-      setBusy(false);
-    }
-  };
   return (
     <div ref={ref} className="relative mx-1 mb-4">
-      <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 rounded-xl border border-line-soft bg-surface/60 px-3 py-2 text-left hover:border-line">
-        <div className="min-w-0 flex-1">
-          <div className="text-[10.5px] uppercase tracking-wider text-faint">Class · code {cur?.join_code}</div>
-          <div className="truncate text-[13px] text-fg-soft">{cur?.name}</div>
-        </div>
-        <ChevronDown className="h-4 w-4 text-faint" />
-      </button>
+      {cur ? (
+        <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 rounded-xl border border-line-soft bg-surface/60 px-3 py-2 text-left hover:border-line">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10.5px] uppercase tracking-wider text-faint">Class · code {cur.join_code}</div>
+            <div className="truncate text-[13px] text-fg-soft">{cur.name}</div>
+          </div>
+          <ChevronDown className="h-4 w-4 text-faint" />
+        </button>
+      ) : (
+        <button onClick={() => setCreating(true)} className="flex w-full items-center gap-2 rounded-xl border border-dashed border-line px-3 py-2.5 text-left text-[13px] text-accent-strong hover:border-accent/50">
+          <Plus className="h-4 w-4" /> Create your first class
+        </button>
+      )}
       {open && (
         <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-xl animate-fade-in">
           {classes.map((c) => (
@@ -272,24 +265,7 @@ function ClassSwitcher({ classes, classId }: { classes: { id: string; name: stri
           </button>
         </div>
       )}
-      <Modal open={creating} onClose={() => (setCreating(false), setCreated(null), setName(""))} title={created ? "Class created" : "Create a class"}>
-        {created ? (
-          <div className="text-center">
-            <p className="text-sm text-muted">Share this join code with your students:</p>
-            <div className="my-5 font-mono text-4xl font-semibold tracking-[0.25em] text-accent-strong">{created}</div>
-            <Button className="w-full" onClick={() => (setCreating(false), setCreated(null), setName(""))}>
-              Done
-            </Button>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <Input autoFocus placeholder="e.g. Python Foundations · 11A" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && name.trim() && create()} />
-            <Button className="w-full" loading={busy} disabled={!name.trim()} onClick={create}>
-              Create class
-            </Button>
-          </div>
-        )}
-      </Modal>
+      <CreateClassModal open={creating} onClose={() => setCreating(false)} />
     </div>
   );
 }

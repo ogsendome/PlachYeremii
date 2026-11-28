@@ -34,7 +34,7 @@ export function CreateModal({
   classId?: string | null;
 }) {
   const [kind, setKind] = useState<CreateKind>(initial?.kind ?? "flashcards");
-  const [source, setSource] = useState<"material" | "skill" | "topic">(initial?.materialId ? "material" : initial?.skillId ? "skill" : materials.length ? "material" : "skill");
+  const [source, setSource] = useState<"material" | "skill" | "topic">(initial?.materialId ? "material" : initial?.skillId ? "skill" : materials.length ? "material" : skills.length ? "skill" : "topic");
   const [materialId, setMaterialId] = useState(initial?.materialId ?? materials[0]?.id ?? "");
   const [skillId, setSkillId] = useState(initial?.skillId ?? skills[0]?.id ?? "");
   const [topic, setTopic] = useState("");
@@ -100,7 +100,7 @@ export function CreateModal({
             {(["material", "skill", "topic"] as const).map((s) => (
               <button
                 key={s}
-                disabled={s === "material" && !materials.length}
+                disabled={(s === "material" && !materials.length) || (s === "skill" && !skills.length)}
                 onClick={() => setSource(s)}
                 className={clsx("rounded-lg border px-3 py-1.5 text-[12.5px] capitalize disabled:opacity-40", source === s ? "border-accent/60 bg-accent-soft text-fg" : "border-line text-muted hover:text-fg")}
               >

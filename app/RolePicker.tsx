@@ -8,11 +8,11 @@ export function RolePicker() {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const go = async (role: "student" | "teacher") => {
-    setBusy(role);
+  const go = async (role: "student" | "teacher", blank = false) => {
+    setBusy(blank ? `blank-${role}` : role);
     setErr(null);
     try {
-      const r = await api<{ redirect: string }>("/api/auth/login", { role });
+      const r = await api<{ redirect: string }>("/api/auth/login", { role, blank });
       router.push(r.redirect);
       router.refresh();
     } catch (e) {
@@ -45,8 +45,22 @@ export function RolePicker() {
           </button>
         ))}
       </div>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[13px] text-muted">
+        <span>Or start from scratch with an empty account:</span>
+        {(["student", "teacher"] as const).map((role) => (
+          <button
+            key={role}
+            onClick={() => go(role, true)}
+            disabled={!!busy}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-fg-soft transition-colors hover:border-accent/50 hover:text-fg disabled:opacity-60"
+          >
+            {busy === `blank-${role}` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            Blank {role}
+          </button>
+        ))}
+      </div>
       {err && <p className="mt-3 text-sm text-bad">{err}</p>}
-      <p className="mt-4 text-xs text-faint">Demo mode: no sign-up needed. Each button opens a seeded account.</p>
+      <p className="mt-4 text-xs text-faint">Demo mode: no sign-up needed. The main buttons open accounts with a seeded class; blank accounts have no classes or history.</p>
     </div>
   );
 }

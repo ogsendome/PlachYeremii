@@ -13,7 +13,20 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-On the landing page, click **I'm a student** (Alex) or **I'm a teacher** (Ms. Novak). There is no sign-up in demo mode. The SQLite database (`data/mentora.db`) seeds itself on first run with a class of 24 students and three weeks of realistic activity. Use **avatar menu → Reset demo data** to start fresh, or **Switch role** to change sides.
+On the landing page, pick an account. There is no sign-up in demo mode.
+
+| Button | Account | Contents |
+|---|---|---|
+| **I'm a student** | Alex Rivera | Class 10B, three weeks of history |
+| **I'm a teacher** | Ms. Novak | Class 10B (24 students, join code `PY7K2Q`) and 10A (empty, `PY3M8D`) |
+| **Blank student** | New Student | Completely empty: no classes, no history |
+| **Blank teacher** | New Teacher | Completely empty: no classes |
+
+The SQLite database (`data/mentora.db`) seeds itself on first run. Use **avatar menu → Switch role** to change accounts, or **Reset demo data** to start over. This resets every account, including the blank ones.
+
+## Testing
+
+**[TESTING.md](TESTING.md)** is the full test plan to hand to testers. It has a checklist for the **student tester**, the **teacher tester**, and **cross-role scenarios**, each step with its expected result, plus a bug-report template. It covers the blank accounts (first-time experience) and the seeded demo accounts (every feature).
 
 AI: **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash`) through the PERUN gateway. Embeddings: **bge-m3**.
 
@@ -31,7 +44,7 @@ AI: **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash`) through the PERUN gateway. E
 ### Student
 | Area | What it does |
 |---|---|
-| **Today** | Shows "what to do next" first: due reviews, teacher quizzes, assignments by due date, and the weakest skill. Mastery rings, streak, AI weekly summary, join a class by code. |
+| **Today** | Shows "what to do next" first: due reviews, teacher quizzes, assignments by due date, and the weakest skill. Mastery rings, streak, AI weekly summary. Students can be in **several classes**: the sidebar class switcher changes the active one or joins another by code. |
 | **Tutor** | A pedagogy engine picks the teaching mode from BKT mastery (novice → worked example, developing → Socratic, proficient → "why?" questions). Students can override it: Socratic, worked example, fill-the-gaps, quiz me, **Teach Sam** (protégé effect), simple words, why. RAG over class and personal materials with **page citations**. Remembers past misconceptions. Chat history. Photo input. |
 | **Assignments** | Python editor (CodeMirror), tests run in **Pyodide** inside a Web Worker (infinite-loop timeout), confidence rating before each run, AI misconception tagging, gated **hint ladder** with answer-leak guardrail, escalate-to-teacher, exit ticket, mastery update. |
 | **Practice** | **FSRS** spaced repetition (`ts-fsrs`) with interleaved due cards. Quizzes (multiple choice with misconception-tagged distractors, short answers graded by AI). Confidence → calibration feedback, hypercorrection re-tests, missed items join the review queue. **Pre/post tests** measure learning gain. |
@@ -48,7 +61,7 @@ AI: **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash`) through the PERUN gateway. E
 | **Students** | Sorted so the students who need help come first. Each student page has an AI summary, mastery, accuracy trend, misconceptions, their **latest code** per assignment, and recent activity. |
 | **Content** | **Approval queue** for AI-generated questions (approve / edit / reject; distractors show misconception tags), materials with extracted skills, quiz assignment, and AI lessons with **speaker notes**. |
 | **Assignments** | Completion and stuck stats, a **Socratic-only** policy toggle, and **AI-authored exercises** that run the reference solution against the generated tests in the browser before you can publish. |
-| **Classes** | Multiple classes, class switcher, create a class and get a join code. |
+| **Classes** | Multiple classes and a class switcher. A new class gets a join code and starts either with the Python Foundations skill map or **empty**, in which case skills come from uploaded materials. Empty classes show a get-started checklist. |
 
 ## How it works
 

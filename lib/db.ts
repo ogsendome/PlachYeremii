@@ -4,6 +4,12 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { seed } from "./seed";
 import { addSkillsToClass } from "./skills";
+import { BLANK_STUDENT_ID, BLANK_TEACHER_ID } from "./constants";
+
+const BLANK_USERS = [
+  [BLANK_STUDENT_ID, "student", "New Student", "#5aa9ff"],
+  [BLANK_TEACHER_ID, "teacher", "New Teacher", "#f2b14c"],
+] as const;
 
 const DB_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DB_DIR, "mentora.db");
@@ -41,7 +47,7 @@ CREATE INDEX IF NOT EXISTS idx_chunks_material ON chunks(material_id);
 
 type G = typeof globalThis & { __mentoraDb?: DatabaseSync; __mentoraMig?: number };
 
-const MIGRATION_VERSION = 3;
+const MIGRATION_VERSION = 4;
 
 /** Idempotent upgrades for databases created by earlier versions (keeps existing demo data). */
 function migrate(d: DatabaseSync) {
@@ -49,10 +55,10 @@ function migrate(d: DatabaseSync) {
   // v2: concept maps can belong to a class; students remember their active class
   if (!cols("concept_maps").includes("class_id")) d.exec("ALTER TABLE concept_maps ADD COLUMN class_id TEXT");
   d.exec("CREATE TABLE IF NOT EXISTS user_prefs (user_id TEXT, key TEXT, value TEXT, PRIMARY KEY (user_id, key))");
-  // v2: every class needs a skill map (older seeds created class 10A without one)
+  // v2: the seeded class 10A was created without a skill map (only that class: teachers may start classes empty on purpose)
   const template = d.prepare("SELECT class_id FROM skills GROUP BY class_id ORDER BY COUNT(*) DESC LIMIT 1").get() as { class_id: string } | undefined;
   if (template) {
-    const empty = d.prepare("SELECT id FROM classes WHERE id NOT IN (SELECT DISTINCT class_id FROM skills)").all() as { id: string }[];
+    const empty = d.prepare("SELECT id FROM classes WHERE id = 'c_py10a' AND id NOT IN (SELECT DISTINCT class_id FROM skills)").all() as { id: string }[];
     for (const c of empty) {
       d.prepare("INSERT INTO skills SELECT id, ?, name, description, col, row, ord FROM skills WHERE class_id = ?").run(c.id, template.class_id);
       d.prepare("INSERT INTO skill_edges SELECT ?, from_id, to_id FROM skill_edges WHERE class_id = ?").run(c.id, template.class_id);
@@ -67,6 +73,8 @@ function migrate(d: DatabaseSync) {
     } catch {}
     if (Array.isArray(names) && names.length) addSkillsToClass(d, m.class_id, names.map((name) => ({ name: String(name) })));
   }
+  // v4: completely empty accounts for testing the from-scratch experience
+  for (const [id, role, name, color] of BLANK_USERS) d.prepare("INSERT OR IGNORE INTO users VALUES (?,?,?,?,1)").run(id, role, name, color);
 }
 
 export function db(): DatabaseSync {
