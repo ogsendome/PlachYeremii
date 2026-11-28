@@ -16,8 +16,8 @@ export default async function MapPage({ params }: { params: Promise<{ id: string
     const skills = classId ? all<{ id: string; name: string }>("SELECT id, name FROM skills WHERE class_id = ? ORDER BY ord", classId) : [];
     return <MapBuilder skills={skills} />;
   }
-  const m = get<{ title: string; map_json: string; owner_id: string }>("SELECT title, map_json, owner_id FROM concept_maps WHERE id = ?", id);
-  if (!m || m.owner_id !== user.id) notFound();
+  const m = get<{ title: string; map_json: string; owner_id: string; class_id: string | null }>("SELECT title, map_json, owner_id, class_id FROM concept_maps WHERE id = ?", id);
+  if (!m || (m.owner_id !== user.id && (!m.class_id || m.class_id !== studentClassId(user.id)))) notFound();
   const data = j<{ nodes: any[]; links: any[] }>(m.map_json, { nodes: [], links: [] });
   return (
     <div className="mx-auto max-w-5xl">

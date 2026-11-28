@@ -99,6 +99,10 @@ export async function generateConceptMap(src: Source, scope: { classId: string |
   const p = genConceptMapPrompt(text, label);
   const res = await chatJSON<{ title: string; nodes: any[]; links: any[] }>({ messages: [{ role: "system", content: p.system }, { role: "user", content: p.user }], maxTokens: 3000 });
   const id = uid("cm_");
-  run("INSERT INTO concept_maps VALUES (?,?,?,?,?)", id, scope.ownerId, res.title || label, JSON.stringify({ nodes: res.nodes ?? [], links: res.links ?? [], topic: label }), Date.now());
+  run(
+    "INSERT INTO concept_maps (id, owner_id, title, map_json, created_at, class_id) VALUES (?,?,?,?,?,?)",
+    id, scope.ownerId, res.title || label, JSON.stringify({ nodes: res.nodes ?? [], links: res.links ?? [], topic: label }), Date.now(),
+    scope.role === "teacher" ? scope.classId : null, // teacher maps are shared with the class
+  );
   return { id };
 }

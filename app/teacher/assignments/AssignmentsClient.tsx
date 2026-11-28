@@ -1,7 +1,7 @@
 "use client";
 import { CheckCircle2, CircleX, FlaskConical, MessageCircleQuestion, Plus, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import { usePython, type RunOutput } from "@/lib/usePython";
 import { Badge, Button, Card, Modal, PageHeader, Select, Textarea, Dots } from "@/components/ui";
@@ -73,6 +73,9 @@ function NewAssignment({ open, onClose, classId, skills, onPublished }: { open: 
   const py = usePython();
   const [desc, setDesc] = useState("");
   const [skillId, setSkillId] = useState(skills[2]?.id ?? skills[0]?.id ?? "");
+  useEffect(() => {
+    if (!skills.some((s) => s.id === skillId)) setSkillId(skills[0]?.id ?? "");
+  }, [skills, skillId]);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [check, setCheck] = useState<RunOutput | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -116,17 +119,28 @@ function NewAssignment({ open, onClose, classId, skills, onPublished }: { open: 
   return (
     <Modal open={open} onClose={() => !busy && onClose()} title="New assignment" wide>
       <div className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-[1fr_200px]">
-          <Textarea rows={2} placeholder="Describe the exercise, e.g. 'Count how many words in a sentence start with a capital letter'" value={desc} onChange={(e) => setDesc(e.target.value)} />
-          <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
-            {skills.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </Select>
+        <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
+          <label className="block">
+            <span className="mb-1.5 block text-[12.5px] text-muted">What should students write?</span>
+            <Textarea rows={3} placeholder="e.g. Count how many words in a sentence start with a capital letter" value={desc} onChange={(e) => setDesc(e.target.value)} />
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-[12.5px] text-muted">Skill it practises</span>
+            {skills.length ? (
+              <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+                {skills.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </Select>
+            ) : (
+              <div className="rounded-xl border border-dashed border-line px-3 py-2 text-[12px] text-muted">This class has no skills yet. Upload material in Content and its topics become skills.</div>
+            )}
+            <span className="mt-1.5 block text-[11.5px] text-faint">Completing it updates this skill's mastery and roadmap progress.</span>
+          </label>
         </div>
-        <Button onClick={generate} loading={busy === "gen"} disabled={!desc.trim() || !!busy}>
+        <Button onClick={generate} loading={busy === "gen"} disabled={!desc.trim() || !skillId || !!busy}>
           <Sparkles className="h-4 w-4" /> {draft ? "Regenerate" : "Generate draft"}
         </Button>
         {err && <p className="text-sm text-bad">{err}</p>}

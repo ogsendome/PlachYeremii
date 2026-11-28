@@ -1,10 +1,11 @@
 import { chatJSON } from "@/lib/ai";
-import { all, run, uid } from "@/lib/db";
+import { all, db, run, uid } from "@/lib/db";
 import { apiUser, studentClassId, teacherClasses } from "@/lib/session";
 import { parseFile, paginate } from "@/lib/parse";
 import { chunkPages, embedPending, type Page } from "@/lib/rag";
 import { extractSkillsPrompt } from "@/lib/prompts";
 import { generateFlashcards, generateQuiz } from "@/lib/content";
+import { addSkillsToClass } from "@/lib/skills";
 import { bad, ok, route } from "@/lib/api";
 
 export const runtime = "nodejs";
@@ -79,6 +80,9 @@ export const POST = route(async (req: Request) => {
   }
   run("UPDATE materials SET status = 'ready', summary = ?, skills_json = ? WHERE id = ?", summary, JSON.stringify(skills.map((s) => s.name)), id);
 
+  // Teacher uploads grow the class skill map (new topics become roadmap skills students can master)
+  const addedSkills = user.role === "teacher" && classId ? addSkillsToClass(db(), classId, skills) : [];
+
   // Teacher: auto-generate a question bank into the approval queue (background)
   if (user.role === "teacher" && classId) {
     const scope = { classId, ownerId: user.id, role: "teacher" };
@@ -86,5 +90,5 @@ export const POST = route(async (req: Request) => {
     generateFlashcards({ materialId: id }, scope, 6).catch((e) => console.warn("[materials] card gen failed", e));
   }
 
-  return ok({ id, title, pages: pages.length, chunks: chunks.length, summary, skills });
+  return ok({ id, title, pages: pages.length, chunks: chunks.length, summary, skills, addedSkills });
 });

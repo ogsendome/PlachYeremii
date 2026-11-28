@@ -25,6 +25,11 @@ export default async function Content({ searchParams }: { searchParams: Promise<
     classId,
   ).map((m) => ({ ...m, skills: j<string[]>(m.skills_json, []) }));
   const decks = all<{ id: string; title: string; created_at: number }>("SELECT id, title, created_at FROM presentations WHERE class_id = ? ORDER BY created_at DESC", classId);
+  const maps = all<{ id: string; title: string; created_at: number }>(
+    "SELECT id, title, created_at FROM concept_maps WHERE class_id = ? OR (owner_id = ? AND class_id IS NULL) ORDER BY created_at DESC",
+    classId,
+    user.id,
+  );
   const skills = all<{ id: string; name: string }>("SELECT id, name FROM skills WHERE class_id = ? ORDER BY ord", classId);
   const bank = all<{ skill_id: string; type: string; c: number }>("SELECT skill_id, type, COUNT(*) c FROM items WHERE class_id = ? AND approved = 1 GROUP BY skill_id, type", classId);
   return (
@@ -36,6 +41,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
       sets={sets}
       materials={materials}
       decks={decks}
+      maps={maps}
       skills={skills}
       bank={bank}
     />

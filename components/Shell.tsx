@@ -76,12 +76,7 @@ export function Shell({
           <Logo />
         </div>
         {role === "teacher" && classes && <ClassSwitcher classes={classes} classId={classId ?? null} />}
-        {role === "student" && className && (
-          <div className="mx-1 mb-4 rounded-xl border border-line-soft bg-surface/60 px-3 py-2 text-[12px] text-muted">
-            <div className="text-[10.5px] uppercase tracking-wider text-faint">Class</div>
-            <div className="truncate text-fg-soft">{className}</div>
-          </div>
-        )}
+        {role === "student" && <StudentClassSwitcher classes={classes ?? []} classId={classId ?? null} />}
         <nav className="flex flex-col gap-0.5">
           {nav.map((n) => (
             <Link
@@ -118,6 +113,7 @@ export function Shell({
       <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-line-soft bg-bg/90 px-4 backdrop-blur lg:hidden">
         <Logo size={24} />
         <div className="flex items-center gap-2">
+          {role === "student" && <StudentClassSwitcher classes={classes ?? []} classId={classId ?? null} compact />}
           {role === "student" && (
             <Link href="/student/focus" className="rounded-lg p-2 text-muted hover:text-fg" aria-label="Focus mode">
               <Headphones className="h-5 w-5" />
@@ -141,6 +137,86 @@ export function Shell({
           </Link>
         ))}
       </nav>
+    </div>
+  );
+}
+
+/** Students can be in several classes; this switches the active one or joins another. */
+function StudentClassSwitcher({ classes, classId, compact }: { classes: { id: string; name: string; join_code: string }[]; classId: string | null; compact?: boolean }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [joining, setJoining] = useState(false);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const cur = classes.find((c) => c.id === classId) ?? classes[0];
+  useEffect(() => {
+    const h = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  const pick = async (id: string) => {
+    setOpen(false);
+    if (id === cur?.id) return;
+    await api("/api/classes/active", { classId: id });
+    router.push("/student");
+    router.refresh();
+  };
+  const join = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await api("/api/classes/join", { code });
+      setJoining(false);
+      setCode("");
+      router.push("/student");
+      router.refresh();
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div ref={ref} className={clsx("relative", !compact && "mx-1 mb-4")}>
+      {compact ? (
+        <button onClick={() => setOpen((o) => !o)} className="flex max-w-[150px] items-center gap-1 rounded-lg border border-line-soft px-2.5 py-1.5 text-[12px] text-fg-soft">
+          <span className="truncate">{cur?.name ?? "Join a class"}</span>
+          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-faint" />
+        </button>
+      ) : (
+        <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 rounded-xl border border-line-soft bg-surface/60 px-3 py-2 text-left hover:border-line">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10.5px] uppercase tracking-wider text-faint">{classes.length > 1 ? `Class · ${classes.length} joined` : "Class"}</div>
+            <div className="truncate text-[13px] text-fg-soft">{cur?.name ?? "No class yet"}</div>
+          </div>
+          <ChevronDown className="h-4 w-4 text-faint" />
+        </button>
+      )}
+      {open && (
+        <div className={clsx("absolute top-full z-40 mt-1 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-xl animate-fade-in", compact ? "right-0 w-60" : "inset-x-0")}>
+          {classes.map((c) => (
+            <button key={c.id} onClick={() => pick(c.id)} className={clsx("flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] hover:bg-surface-3", c.id === cur?.id ? "text-fg" : "text-muted")}>
+              <span className="flex-1 truncate">{c.name}</span>
+              {c.id === cur?.id && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+            </button>
+          ))}
+          <button onClick={() => (setJoining(true), setOpen(false))} className="flex w-full items-center gap-2 border-t border-line px-3 py-2 text-left text-[13px] text-accent-strong hover:bg-surface-3">
+            <Plus className="h-3.5 w-3.5" /> Join another class
+          </button>
+        </div>
+      )}
+      <Modal open={joining} onClose={() => (setJoining(false), setErr(null))} title="Join a class">
+        <div className="space-y-4">
+          <p className="text-[13.5px] text-muted">Enter the code your teacher shared. You can be in several classes and switch between them here.</p>
+          <Input autoFocus placeholder="e.g. PY3M8D" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} className="font-mono tracking-widest" onKeyDown={(e) => e.key === "Enter" && code.trim() && join()} />
+          {err && <p className="text-sm text-bad">{err}</p>}
+          <Button className="w-full" loading={busy} disabled={!code.trim()} onClick={join}>
+            Join
+          </Button>
+        </div>
+      </Modal>
     </div>
   );
 }

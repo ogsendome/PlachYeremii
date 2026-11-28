@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { Check, FileText, ListChecks, Pencil, Presentation, Sparkles, Trash2, Upload, X, Layers } from "lucide-react";
+import { Check, FileText, ListChecks, Network, Pencil, Presentation, Sparkles, Trash2, Upload, X, Layers } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -22,6 +22,7 @@ export function ContentClient(p: {
   sets: SetT[];
   materials: { id: string; title: string; kind: string; pages: number; summary: string | null; skills: string[]; created_at: number; status: string }[];
   decks: { id: string; title: string; created_at: number }[];
+  maps: { id: string; title: string; created_at: number }[];
   skills: { id: string; name: string }[];
   bank: { skill_id: string; type: string; c: number }[];
 }) {
@@ -64,7 +65,7 @@ export function ContentClient(p: {
           { value: "queue", label: `Review queue${p.pending.length ? ` · ${p.pending.length}` : ""}` },
           { value: "materials", label: "Materials" },
           { value: "quizzes", label: "Quizzes" },
-          { value: "lessons", label: "Lessons" },
+          { value: "lessons", label: `Lessons & maps${p.decks.length + p.maps.length ? ` · ${p.decks.length + p.maps.length}` : ""}` },
         ]}
       />
 
@@ -174,17 +175,38 @@ export function ContentClient(p: {
       )}
 
       {tab === "lessons" &&
-        (p.decks.length === 0 ? (
-          <Empty icon={<Presentation className="h-8 w-8" />} title="No lessons yet" text="Generate an interactive lesson with built-in check questions and speaker notes." action={<Button onClick={() => setCreate({ kind: "presentation" })}>Generate a lesson</Button>} />
+        (p.decks.length + p.maps.length === 0 ? (
+          <Empty
+            icon={<Presentation className="h-8 w-8" />}
+            title="No lessons or concept maps yet"
+            text="Generate an interactive lesson (with check questions and speaker notes) or a concept map. Students in this class can open both from their Library."
+            action={
+              <div className="flex gap-2">
+                <Button variant="secondary" onClick={() => setCreate({ kind: "conceptmap" })}>
+                  Concept map
+                </Button>
+                <Button onClick={() => setCreate({ kind: "presentation" })}>Lesson</Button>
+              </div>
+            }
+          />
         ) : (
           <Card className="divide-y divide-line-soft">
-            {p.decks.map((d) => (
-              <Link key={d.id} href={`/teacher/content/deck/${d.id}`} className="flex items-center gap-4 px-5 py-4 first:rounded-t-2xl last:rounded-b-2xl hover:bg-surface-2">
-                <Presentation className="h-[18px] w-[18px] text-faint" />
-                <span className="flex-1 text-[14px] font-medium">{d.title}</span>
-                <span className="text-[12px] text-muted">{relTime(d.created_at)}</span>
-              </Link>
-            ))}
+            {[...p.decks.map((d) => ({ ...d, kind: "deck" as const })), ...p.maps.map((m) => ({ ...m, kind: "map" as const }))]
+              .sort((a, b) => b.created_at - a.created_at)
+              .map((d) => (
+                <Link
+                  key={d.kind + d.id}
+                  href={d.kind === "deck" ? `/teacher/content/deck/${d.id}` : `/teacher/content/map/${d.id}`}
+                  className="flex items-center gap-4 px-5 py-4 first:rounded-t-2xl last:rounded-b-2xl hover:bg-surface-2"
+                >
+                  {d.kind === "deck" ? <Presentation className="h-[18px] w-[18px] text-faint" /> : <Network className="h-[18px] w-[18px] text-faint" />}
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[14px] font-medium">{d.title}</div>
+                    <div className="text-[12px] text-muted">{d.kind === "deck" ? "Interactive lesson" : "Concept map"}</div>
+                  </div>
+                  <span className="text-[12px] text-muted">{relTime(d.created_at)}</span>
+                </Link>
+              ))}
           </Card>
         ))}
 
@@ -199,6 +221,7 @@ export function ContentClient(p: {
         skills={p.skills}
         onCreated={(kind, r) => {
           if (kind === "presentation" && r.id) router.push(`/teacher/content/deck/${r.id}`);
+          else if (kind === "conceptmap" && r.id) router.push(`/teacher/content/map/${r.id}`);
           else {
             setTab("queue");
             router.refresh();

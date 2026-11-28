@@ -5,7 +5,7 @@ import { api } from "@/lib/client";
 import { ocrImage } from "./chat/PhotoModal";
 import { Bar, Button, Input, Modal } from "./ui";
 
-export type UploadResult = { id: string; title: string; pages: number; chunks: number; summary: string; skills: { name: string; description: string }[] };
+export type UploadResult = { id: string; title: string; pages: number; chunks: number; summary: string; skills: { name: string; description: string }[]; addedSkills?: string[] };
 
 export function UploadModal({ open, onClose, onDone, classId, teacher }: { open: boolean; onClose: () => void; onDone: (r: UploadResult) => void; classId?: string | null; teacher?: boolean }) {
   const [file, setFile] = useState<File | null>(null);
@@ -86,6 +86,11 @@ export function UploadModal({ open, onClose, onDone, classId, teacher }: { open:
                 ))}
               </div>
             </div>
+          )}
+          {teacher && !!result.addedSkills?.length && (
+            <p className="rounded-lg bg-accent-soft px-3 py-2 text-[12.5px] text-fg-soft">
+              Added to this class's skill map: <span className="text-fg">{result.addedSkills.join(", ")}</span>. You can now pick them for assignments, and students see them on their roadmap.
+            </p>
           )}
           {teacher && <p className="text-[12.5px] text-muted">A question bank is being generated from it now. You'll find it in Content → Review queue in a minute.</p>}
           <Button className="w-full" onClick={close}>
