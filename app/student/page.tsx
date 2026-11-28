@@ -55,10 +55,10 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
           <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">Up next</div>
           <Link
             href={first.href}
-            className="group relative block overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/[0.14] via-surface to-surface p-6 transition-all hover:border-accent/60"
+            className="group relative block overflow-hidden rounded-lg border border-accent/25 bg-gradient-to-br from-good-soft via-white to-white p-6 transition-all hover:border-accent/50"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-[0_8px_24px_-8px_#8b7bff]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-sm">
                 <FirstIcon className="h-6 w-6" />
               </div>
               <div className="min-w-0 flex-1">
@@ -80,7 +80,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
             {rest.slice(0, 4).map((t, i) => {
               const Icon = ICON[t.kind];
               return (
-                <Link key={i} href={t.href} className="group flex items-center gap-4 px-5 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-surface-2">
+                <Link key={i} href={t.href} className="group flex items-center gap-4 px-5 py-4 transition-colors first:rounded-t-lg last:rounded-b-lg hover:bg-surface">
                   <Icon className="h-[18px] w-[18px] shrink-0 text-faint group-hover:text-accent-strong" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[14.5px] font-medium">{t.title}</div>

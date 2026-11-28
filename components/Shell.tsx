@@ -72,7 +72,7 @@ export function Shell({
   return (
     <div className="flex min-h-screen">
       {/* Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-line-soft bg-bg-soft px-3 py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-line bg-surface px-3 py-5 lg:flex">
         <div className="px-3 pb-5">
           <Logo />
         </div>
@@ -84,8 +84,8 @@ export function Shell({
               key={n.href}
               href={n.href}
               className={clsx(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors",
-                active(n) ? "bg-surface-2 text-fg" : "text-muted hover:bg-surface hover:text-fg",
+                "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-medium transition-colors",
+                active(n) ? "bg-good-soft text-fg" : "text-muted hover:bg-surface-3 hover:text-fg",
               )}
             >
               <n.icon className={clsx("h-[18px] w-[18px]", active(n) ? "text-accent-strong" : "text-faint group-hover:text-fg-soft")} />
@@ -98,7 +98,7 @@ export function Shell({
         {role === "student" && (
           <Link
             href="/student/focus"
-            className="mx-1 mt-5 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-3 text-[13.5px] font-medium text-fg-soft transition-colors hover:border-accent/40 hover:text-fg"
+            className="mx-1 mt-5 flex items-center gap-3 rounded-lg border border-line bg-white px-3 py-3 text-[13.5px] font-medium text-fg transition-colors hover:border-accent/50 hover:bg-good-soft"
           >
             <Headphones className="h-[18px] w-[18px] text-accent-strong" />
             Focus mode
@@ -111,7 +111,7 @@ export function Shell({
       </aside>
 
       {/* Mobile top bar */}
-      <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-line-soft bg-bg/90 px-4 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-white/90 px-4 backdrop-blur lg:hidden">
         <Logo size={24} />
         <div className="flex items-center gap-2">
           {role === "student" && <StudentClassSwitcher classes={classes ?? []} classId={classId ?? null} compact />}
@@ -129,7 +129,7 @@ export function Shell({
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line-soft bg-bg/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         {nav.slice(0, 5).map((n) => (
           <Link key={n.href} href={n.href} className={clsx("relative flex flex-1 flex-col items-center gap-1 py-2.5 text-[10.5px] font-medium", active(n) ? "text-fg" : "text-faint")}>
             <n.icon className={clsx("h-5 w-5", active(n) && "text-accent-strong")} />
