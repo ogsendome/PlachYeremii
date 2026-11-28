@@ -8,7 +8,7 @@
 | Етап | Статус | Notes |
 |------|--------|-------|
 | **0. Base** | ✅ Done | Branch created, design/ imported, server on 3001, before-screenshots taken |
-| **1. Theme** | 🔄 In Progress | Updating globals.css with light theme colors/fonts |
+| **1. Theme** | ✅ Done | Light theme applied: Material Design 3 colors, Google Fonts, light mode |
 | **2. Common Components** | ⏳ Pending | Menu, header, buttons, cards, tabs, badges, modals |
 | **3. Today (/student)** | ⏳ Pending | Main dashboard page |
 | **4. Other Pages** | ⏳ Pending | tutor, assignments, practice, teacher section |
@@ -33,9 +33,27 @@
 ## Current Working State
 
 ✅ Server running on http://localhost:3001
-✅ Build succeeds
-✅ All routes accessible
-✅ No CSS/styling applied yet — using default Tailwind colors
+✅ Build succeeds  
+✅ Light theme applied globally (globals.css)
+✅ Fonts imported: IBM Plex Sans, Newsreader, JetBrains Mono
+✅ Colors updated to Material Design 3 light palette
+✅ Screenshots before/after theme: `.screenshots-before`, `.screenshots-after-theme`
+
+## Theme Changes (Etap 1)
+
+**Colors:**
+- Background: #f9f9f7 (light cream)
+- Text: #1a1c1b (dark ink)
+- Accent: #1b4332 (academic green)
+- Secondary: #3a674f (forest green)
+- Lines: #e5e2dc, #dcd8d0 (ruled ledger style)
+
+**Typography:**
+- Headlines: Newsreader (serif, editorial)
+- Body: IBM Plex Sans (legible, modern)
+- Technical: JetBrains Mono (code, labels)
+
+**Border Radius:** 4px default, 8px for large containers
 
 ## Next Steps
 
