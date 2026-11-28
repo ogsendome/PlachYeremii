@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#a5d0b9",
+          "secondary": "#3a674f",
+          "on-secondary-fixed": "#002112",
+          "surface-container": "#eeeeec",
+          "inverse-primary": "#a5d0b9",
+          "error-container": "#ffdad6",
+          "on-surface-variant": "#414844",
+          "on-tertiary-container": "#bea181",
+          "inverse-surface": "#2f3130",
+          "outline-variant": "#c1c8c2",
+          "surface-container-highest": "#e2e3e0",
+          "on-primary-fixed": "#002114",
+          "surface": "#f9f9f7",
+          "primary-fixed": "#c1ecd4",
+          "secondary-fixed-dim": "#a1d1b4",
+          "tertiary-fixed-dim": "#e0c29f",
+          "surface-container-high": "#e8e8e6",
+          "on-secondary-container": "#406d55",
+          "tertiary-fixed": "#fdddb9",
+          "on-primary-container": "#86af99",
+          "secondary-fixed": "#bceecf",
+          "on-primary-fixed-variant": "#274e3d",
+          "on-secondary": "#ffffff",
+          "surface-variant": "#e2e3e0",
+          "surface-bright": "#f9f9f7",
+          "outline": "#717973",
+          "on-error": "#ffffff",
+          "surface-tint": "#3f6653",
+          "background": "#f9f9f7",
+          "surface-container-lowest": "#ffffff",
+          "tertiary": "#34230b",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#281803",
+          "on-surface": "#1a1c1b",
+          "on-secondary-fixed-variant": "#224f39",
+          "on-tertiary-fixed-variant": "#584329",
+          "on-tertiary": "#ffffff",
+          "secondary-container": "#bceecf",
+          "inverse-on-surface": "#f1f1ef",
+          "primary": "#012d1d",
+          "surface-dim": "#dadad8",
+          "tertiary-container": "#4c381f",
+          "on-background": "#1a1c1b",
+          "surface-container-low": "#f4f4f1",
+          "error": "#ba1a1a",
+          "on-error-container": "#93000a",
+          "primary-container": "#1b4332"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-xl": "2.5rem",
+          "margin-md": "2rem",
+          "space-md": "1rem",
+          "margin-lg": "3rem",
+          "space-lg": "1.5rem",
+          "gutter": "1rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "gutter-md": "1.5rem",
+          "gutter-lg": "2rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "headline-lg": [
+            "Newsreader"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "headline-xl-mobile": [
+            "Newsreader"
+          ],
+          "body-md": [
+            "IBM Plex Sans"
+          ],
+          "headline-xl": [
+            "Newsreader"
+          ],
+          "body-lg": [
+            "IBM Plex Sans"
+          ],
+          "headline-lg-mobile": [
+            "Newsreader"
+          ],
+          "headline-md": [
+            "Newsreader"
+          ],
+          "headline-sm": [
+            "Newsreader"
+          ],
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "body-sm": [
+            "IBM Plex Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-lg": [
+            "2rem",
+            {
+              "lineHeight": "2.5rem",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "0.6875rem",
+            {
+              "lineHeight": "1rem",
+              "letterSpacing": "0.04em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl-mobile": [
+            "1.875rem",
+            {
+              "lineHeight": "2.25rem",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "0.9375rem",
+            {
+              "lineHeight": "1.5rem",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "2.5rem",
+            {
+              "lineHeight": "3rem",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "1.0625rem",
+            {
+              "lineHeight": "1.6875rem",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "1.5rem",
+            {
+              "lineHeight": "2rem",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "1.5rem",
+            {
+              "lineHeight": "2rem",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-sm": [
+            "1.25rem",
+            {
+              "lineHeight": "1.625rem",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "0.8125rem",
+            {
+              "lineHeight": "1.125rem",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "0.8125rem",
+            {
+              "lineHeight": "1.25rem",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="px-space-md pt-space-lg pb-space-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[24px]">auto_stories</span><span class="font-headline-md text-headline-md text-primary tracking-tight">Mentora</span></div><span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded-lg">v1.2</span></div><div class="px-space-md py-space-xs"><button class="w-full flex items-center justify-between px-space-sm py-space-xs bg-surface-container-lowest text-left rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-surface-container transition-colors" type="button"><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">КУРС</span><span class="font-label-md text-label-md text-on-surface truncate">Python Foundations · 10B</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] ml-space-xs">unfold_more</span></button></div><nav class="px-space-sm pt-space-sm flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-medium rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="today" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span class="font-body-md text-body-md">Сьогодні</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-space-xs transition-colors bg-primary-container text-on-primary font-medium rounded-lg" data-path="tutor" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">neurology</span><span class="font-body-md text-body-md">Ментор</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="assignments" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-body-md text-body-md">Завдання</span></div><span class="w-2 h-2 rounded-full bg-secondary"></span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="practice" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">quiz</span><span class="font-body-md text-body-md">Практика</span></div><span class="font-label-sm text-label-sm bg-surface-container text-on-surface px-space-xs py-0.5 rounded-lg">3</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="roadmap" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">route</span><span class="font-body-md text-body-md">Навчальний план</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="library" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">local_library</span><span class="font-body-md text-body-md">Бібліотека</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="progress" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">insights</span><span class="font-body-md text-body-md">Прогрес</span></div></a></nav></div><div class="flex flex-col gap-space-sm p-space-md"><button class="w-full flex items-center justify-center gap-space-sm py-space-xs px-space-sm bg-surface-container-lowest hover:bg-surface-container text-on-surface rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-colors" type="button"><span class="material-symbols-outlined text-[18px] text-secondary">headphones</span><span class="font-label-md text-label-md">Режим фокусу</span></button><div class="flex items-center gap-space-sm pt-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-md text-label-md">AR</div><div class="flex flex-col min-w-0 flex-1"><span class="font-body-md text-body-md font-medium text-on-surface truncate leading-tight">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Студент</span></div><button class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button></div></div></aside><div class="pl-64 min-h-screen flex flex-col"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">СЕМЕСТР II · АКАДЕМІЧНИЙ РІК 2024/25</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1.5 rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><span class="material-symbols-outlined text-[18px] text-secondary">local_fire_department</span><span class="font-label-md text-label-md text-on-surface font-medium">10 днів поспіль</span></div><div class="h-4 w-px bg-surface-container-highest"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface flex-1 px-space-lg pb-space-xl"><div class="flex flex-col w-full">
+<!-- Top Workspace Context Meta -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm mb-space-md bg-surface-container-low px-space-md py-space-sm rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
+<span class="text-primary font-medium">НАВЧАЛЬНИЙ БЛОК</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface">Python Foundations</span>
+<span class="text-outline-variant">/</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm uppercase font-semibold">Цикли та Умови</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>СИНХРОНІЗОВАНО З ХМАРОЮ</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1 text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span>24:18 у сесії</span>
+</div>
+</div>
+</div>
+<!-- Main Workspace Grid: Problem & Editor (Left) + Socratic Tutor (Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Task, Specification, Code Editor & Test Console (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Task Header Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary bg-secondary-container/40 px-space-xs py-0.5 rounded">
+                Скіл: Цикли (Loops)
+              </span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary bg-primary-fixed/50 px-space-xs py-0.5 rounded font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">psychology_alt</span>
+                Socratic only
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded">
+                В процесі
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+              Сума парних чисел (Sum of even numbers)
+            </h1>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Деталі завдання" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Напишіть функцію <code class="font-label-sm text-label-sm bg-surface-container-low px-1.5 py-0.5 rounded text-primary font-medium">sum_even_numbers(numbers)</code>, яка приймає список цілих чисел та повертає суму всіх парних значень у переданому списку.
+        </p>
+<!-- Test cases requirement list -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs mt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+            Контрольні приклади та вимоги
+          </span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs font-label-sm text-label-sm">
+<div class="bg-surface-container-lowest p-space-xs rounded flex flex-col">
+<span class="text-on-surface-variant text-[10px]">ВХІД / ВИХІД</span>
+<span class="text-on-surface font-medium">[1, 2, 3, 4, 6] → 12</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex flex-col">
+<span class="text-on-surface-variant text-[10px]">ПОРОЖНІЙ СПИСОК</span>
+<span class="text-on-surface font-medium">[] → 0</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex flex-col">
+<span class="text-on-surface-variant text-[10px]">ВІД'ЄМНІ ЗНАЧЕННЯ</span>
+<span class="text-on-surface font-medium">[-2, -4, 3, 5] → -6</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex flex-col">
+<span class="text-on-surface-variant text-[10px]">ОБМЕЖЕННЯ</span>
+<span class="text-on-surface font-medium">O(n) час, O(1) додаткова пам'ять</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Code Editor Frame -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden flex flex-col">
+<!-- Editor Header Bar -->
+<div class="bg-surface-container-high px-space-md py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              solution.py
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Python 3.11</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-surface-container transition-colors" id="resetCodeBtn" type="button">
+<span class="material-symbols-outlined text-[15px]">restart_alt</span>
+              Скинути
+            </button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">format_align_left</span>
+              Формат
+            </button>
+</div>
+</div>
+<!-- Code Workspace Area with Line Numbers -->
+<div class="flex bg-[#1E211F] text-[#F3F4F1] font-label-md text-label-md min-h-[300px] p-space-sm overflow-x-auto">
+<!-- Line Numbers -->
+<div class="select-none text-[#717973] text-right pr-space-sm flex flex-col font-label-sm text-label-sm leading-6">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+<span>8</span>
+<span>9</span>
+<span>10</span>
+</div>
+<!-- Code Content Editable Area -->
+<div class="flex-1 font-label-md text-label-md leading-6 outline-none pl-space-xs focus:ring-0">
+<div><span class="text-[#E0C29F] font-semibold">def</span> <span class="text-[#BCEECF] font-semibold">sum_even_numbers</span><span class="text-[#F3F4F1]">(numbers):</span></div>
+<div class="pl-4 text-[#8FA395]"><span class="text-[#86AF99]">"""Обчислює суму парних чисел у масиві."""</span></div>
+<div class="pl-4"><span class="text-[#F3F4F1]">total = </span><span class="text-[#E0C29F]">0</span></div>
+<div class="pl-4"><span class="text-[#E0C29F] font-semibold">for</span> <span class="text-[#F3F4F1]">num</span> <span class="text-[#E0C29F] font-semibold">in</span> <span class="text-[#F3F4F1]">numbers:</span></div>
+<!-- In-progress user code block -->
+<div class="pl-8 bg-primary/30 px-1 py-0.5 rounded-sm">
+<span class="text-[#717973]"># TODO: Перевірити чи число парне за допомогою оператора залишку</span>
+</div>
+<div class="pl-8 text-[#A5D0B9]">
+<span>if num % 2 == 0:</span>
+</div>
+<div class="pl-12 text-[#F3F4F1]">
+<span>total += num</span>
+</div>
+<div class="pl-4"><span class="text-[#E0C29F] font-semibold">return</span> <span class="text-[#F3F4F1]">total</span></div>
+<div> </div>
+<div class="text-[#717973] font-label-sm text-label-sm"># Тестовий виклик: print(sum_even_numbers([1, 2, 4, 7]))</div>
+</div>
+</div>
+<!-- Test Runner Status & Action Bar -->
+<div class="bg-surface-container-low p-space-md flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-md text-label-md font-medium text-on-surface">3/5 тестів пройдено</span>
+</div>
+<!-- Mini Progress Visual Indicator -->
+<div class="w-28 bg-surface-container-highest h-2 rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 60%"></div>
+<div class="bg-error h-full" style="width: 40%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-error font-medium">Не пройдено: Від'ємні парні числа</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-colors" type="button">
+              Перевірити синтаксис
+            </button>
+<button class="px-space-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-medium flex items-center gap-1.5 shadow-sm transition-all active:scale-[0.98]" id="runTestsBtn" type="button">
+<span class="material-symbols-outlined text-[17px]">play_arrow</span>
+              Запустити тести (Run Tests)
+            </button>
+</div>
+</div>
+</div>
+<!-- Test Output Terminal / Feedback -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="text-on-surface-variant font-semibold uppercase tracking-wider">Журнал виконання тестів</span>
+<span class="text-secondary font-medium">Останній запуск: 4 хв тому</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded font-label-sm text-label-sm flex flex-col gap-1 text-on-surface">
+<div class="flex items-center gap-2 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Тест 1: [1, 2, 3, 4, 6] → Отримано: 12 (Очікувалось: 12)</span>
+</div>
+<div class="flex items-center gap-2 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Тест 2: [] → Отримано: 0 (Очікувалось: 0)</span>
+</div>
+<div class="flex items-center gap-2 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Тест 3: [1, 3, 5] → Отримано: 0 (Очікувалось: 0)</span>
+</div>
+<div class="flex items-center gap-2 text-error font-medium">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Тест 4: [-2, -4, 3, 5] → Отримано: 0 (Очікувалось: -6). Перевірте логіку знака або фільтрацію.</span>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Тест 5: Великий набір даних (100k елементів) → Очікує повторного запуску</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Socratic AI Tutor Workspace (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Socratic Guide Banner Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">neurology</span>
+<span class="font-headline-sm text-headline-sm text-primary">Сократівський Ментор</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant px-space-xs py-0.5 rounded font-medium">
+            AI Тьютор
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Ментор ставить навідні запитання та допомагає знайти рішення власноруч. Готовий код не надається згідно з академічним протоколом.
+        </p>
+<!-- 4-Level Hint Ladder Indicator -->
+<div class="mt-space-xs pt-space-xs flex flex-col gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+              Драбина підказок (Hint Ladder)
+            </span>
+<span class="font-label-sm text-label-sm text-primary font-medium">Рівень 1 з 3</span>
+</div>
+<div class="flex flex-col gap-1.5 mt-1">
+<!-- Level 0 (Viewed) -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">task_alt</span>
+<span class="font-label-sm text-label-sm font-medium">Рівень 0: Декомпозиція задачі</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1 py-0.2 rounded">Переглянуто</span>
+</div>
+<!-- Level 1 (Active) -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest text-on-surface shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">radio_button_checked</span>
+<span class="font-label-sm text-label-sm font-medium text-primary">Рівень 1: Концепт: оператор залишку (%)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary bg-primary px-1.5 py-0.2 rounded font-medium">Активний</span>
+</div>
+<!-- Level 2 (Locked) -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-label-sm text-label-sm">Рівень 2: Інваріант умови у циклі</span>
+</div>
+<span class="font-label-sm text-label-sm">Заблоковано</span>
+</div>
+<!-- Level 3 (Locked) -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-label-sm text-label-sm">Рівень 3: Крайові випадки (Edge cases)</span>
+</div>
+<span class="font-label-sm text-label-sm">Заблоковано</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dialogue History Stream -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-md min-h-[380px] max-h-[460px] overflow-y-auto">
+<!-- Mentor Message 1 -->
+<div class="flex flex-col gap-1 pl-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-semibold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span> Ментор · L0
+            </span>
+<span>14:02</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-body-md text-on-surface leading-relaxed">
+            Привіт, Alex. Погляньмо на завдання: нам потрібно перебрати список та накопичити суму лише тих чисел, які відповідають певному критерію. Як математично сформулювати ознаку «парного» числа?
+          </div>
+</div>
+<!-- Student Message -->
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant pr-space-xs">
+<span>Ви</span>
+<span>14:04</span>
+</div>
+<div class="p-space-sm bg-primary-container text-on-primary rounded-lg max-w-[85%] text-body-md leading-relaxed shadow-sm">
+            Парне число — це те, що ділиться на 2 без залишку. Я намагався використати звичайне ділення /, але отримую float або не можу правильно перевірити залишок.
+          </div>
+</div>
+<!-- Mentor Socratic Response with Citation Accent -->
+<div class="flex flex-col gap-1 pl-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-semibold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span> Ментор · L1 (Активна підказка)
+            </span>
+<span>14:06</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-body-md text-on-surface leading-relaxed flex flex-col gap-space-xs">
+<p>
+              Чудово підмічено. Звичайне ділення <code class="font-label-sm text-label-sm bg-surface-container px-1 py-0.5 rounded text-primary">/</code> повертає частку як десятковий дріб.
+            </p>
+<p>
+              Згадаймо арифметичні оператори Python: який оператор повертає саме <em>залишок</em> від ділення, а не частку?
+            </p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-secondary-container/50 text-on-secondary-fixed px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">menu_book</span> [Підручник: Розд. 2.4, Арифметика]
+              </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Підказка L1 активована</span>
+</div>
+</div>
+</div>
+<!-- Student Self-Correction / Follow-up -->
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant pr-space-xs">
+<span>Ви</span>
+<span>14:09</span>
+</div>
+<div class="p-space-sm bg-primary-container text-on-primary rounded-lg max-w-[85%] text-body-md leading-relaxed shadow-sm">
+            Це оператор відсотка <code class="font-label-sm text-label-sm bg-primary text-on-primary px-1 rounded">%</code>! Тобто <code class="font-label-sm text-label-sm bg-primary text-on-primary px-1 rounded">num % 2 == 0</code>. Але чому від'ємні числа не працюють у тесті 4?
+          </div>
+</div>
+<!-- Latest Tutor Guide -->
+<div class="flex flex-col gap-1 pl-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-semibold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span> Ментор · Навідне питання
+            </span>
+<span>Щойно</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-body-md text-on-surface leading-relaxed">
+            Подумай, що поверне вираз <code class="font-label-sm text-label-sm bg-surface-container px-1 py-0.5 rounded text-primary">-4 % 2</code> у Python? Чи дійсно проблема в операторі залишку, або ж початкова змінна <code class="font-label-sm text-label-sm bg-surface-container px-1 py-0.5 rounded text-primary">total</code> обнуляється всередині тіла циклу замість того, щоб бути за його межами? Перевір відступи у коді.
+          </div>
+</div>
+</div>
+<!-- Confidence Level Selector (Academic Self-Assessment) -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+            Оцінка власної впевненості (Confidence)
+          </span>
+<span class="font-label-sm text-label-sm text-secondary font-medium" id="confidenceLabel">Розвивається (2/4)</span>
+</div>
+<div class="grid grid-cols-4 gap-space-xs pt-1">
+<button class="confidence-pill py-1.5 px-2 rounded font-label-sm text-label-sm text-center bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex flex-col items-center gap-0.5" data-level="1" type="button">
+<span class="font-semibold">1</span>
+<span class="text-[10px] text-on-surface-variant">Невпевнено</span>
+</button>
+<button class="confidence-pill py-1.5 px-2 rounded font-label-sm text-label-sm text-center bg-secondary text-on-secondary font-semibold transition-colors flex flex-col items-center gap-0.5 shadow-sm" data-level="2" type="button">
+<span>2</span>
+<span class="text-[10px] text-on-secondary/80">Розвивається</span>
+</button>
+<button class="confidence-pill py-1.5 px-2 rounded font-label-sm text-label-sm text-center bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex flex-col items-center gap-0.5" data-level="3" type="button">
+<span class="font-semibold">3</span>
+<span class="text-[10px] text-on-surface-variant">Впевнено</span>
+</button>
+<button class="confidence-pill py-1.5 px-2 rounded font-label-sm text-label-sm text-center bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex flex-col items-center gap-0.5" data-level="4" type="button">
+<span class="font-semibold">4</span>
+<span class="text-[10px] text-on-surface-variant">Засвоєно</span>
+</button>
+</div>
+</div>
+<!-- Dialogue Input Form Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="studentQuery">
+          Ваш хід роздумів або запитання
+        </label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md p-space-sm rounded-lg resize-none focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="studentQuery" placeholder="Поясніть свої міркування або спитайте, що означає помилка..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-medium flex items-center gap-1 transition-colors" id="askHintBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">lightbulb</span>
+            Підказка L2
+          </button>
+<button class="px-space-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-medium flex items-center gap-1.5 shadow-sm transition-all active:scale-[0.98]" id="sendQueryBtn" type="button">
+<span>Надіслати ментору</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive Confidence Rating Selector
+  const pills = document.querySelectorAll('.confidence-pill');
+  const confidenceLabel = document.getElementById('confidenceLabel');
+  const labelsMap = {
+    '1': 'Невпевнено (1/4)',
+    '2': 'Розвивається (2/4)',
+    '3': 'Впевнено (3/4)',
+    '4': 'Засвоєно (4/4)'
+  };
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => {
+        p.classList.remove('bg-secondary', 'text-on-secondary', 'font-semibold', 'shadow-sm');
+        p.classList.add('bg-surface-container-low', 'text-on-surface');
+        const sub = p.querySelector('span:last-child');
+        if (sub) {
+          sub.classList.remove('text-on-secondary/80');
+          sub.classList.add('text-on-surface-variant');
+        }
+      });
+
+      pill.classList.remove('bg-surface-container-low', 'text-on-surface');
+      pill.classList.add('bg-secondary', 'text-on-secondary', 'font-semibold', 'shadow-sm');
+      const activeSub = pill.querySelector('span:last-child');
+      if (activeSub) {
+        activeSub.classList.remove('text-on-surface-variant');
+        activeSub.classList.add('text-on-secondary/80');
+      }
+
+      const lvl = pill.getAttribute('data-level');
+      if (confidenceLabel && lvl) {
+        confidenceLabel.textContent = labelsMap[lvl];
+      }
+    });
+  });
+
+  // Simulated Test Run interaction
+  const runBtn = document.getElementById('runTestsBtn');
+  if (runBtn) {
+    runBtn.addEventListener('click', () => {
+      const originalText = runBtn.innerHTML;
+      runBtn.innerHTML = '<span class="material-symbols-outlined text-[17px] animate-spin">refresh</span> Тестування...';
+      runBtn.disabled = true;
+      setTimeout(() => {
+        runBtn.innerHTML = '<span class="material-symbols-outlined text-[17px]">check</span> Виконано';
+        setTimeout(() => {
+          runBtn.innerHTML = originalText;
+          runBtn.disabled = false;
+        }, 1500);
+      }, 1000);
+    });
+  }
+
+  // Ask for hint notification
+  const askHintBtn = document.getElementById('askHintBtn');
+  if (askHintBtn) {
+    askHintBtn.addEventListener('click', () => {
+      const textarea = document.getElementById('studentQuery');
+      if (textarea) {
+        textarea.value = "Менторе, допоможи зрозуміти, чи правильно розташовані змінні акумулятора щодо циклу for.";
+        textarea.focus();
+      }
+    });
+  }
+</script></main></div></body></html>
