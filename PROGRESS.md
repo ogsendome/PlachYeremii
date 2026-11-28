@@ -7,9 +7,9 @@
 
 | Етап | Статус | Notes |
 |------|--------|-------|
-| **0. Base** | ✅ Done | Branch created, design/ imported, server on 3001, before-screenshots taken |
-| **1. Theme** | ✅ Done | Light theme applied: Material Design 3 colors, Google Fonts, light mode |
-| **2. Common Components** | ⏳ Pending | Menu, header, buttons, cards, tabs, badges, modals |
+| **0. Base** | ✅ Done | Branch: style, design/ imported, server on 3001, screenshots ready |
+| **1. Theme** | ✅ Done | Light theme: Material Design 3 colors, Google Fonts (Newsreader, IBM Plex Sans, JetBrains Mono) |
+| **2. UI Components** | ✅ Done | Button, Card, Badge, Modal, Input, Select, Avatar, Ring, Bar—all light theme |
 | **3. Today (/student)** | ⏳ Pending | Main dashboard page |
 | **4. Other Pages** | ⏳ Pending | tutor, assignments, practice, teacher section |
 
@@ -55,11 +55,22 @@
 
 **Border Radius:** 4px default, 8px for large containers
 
-## Next Steps
+## Completed Commits
 
-1. Take "before" screenshots of key pages
-2. Read theme from design code.html files
-3. Update globals.css with correct colors/fonts
-4. Update common components
-5. Restyle Today page with feedback
-6. Restyle remaining pages one by one
+1. **Etap 0:** Base setup (branch, design/, screenshots)
+2. **Etap 1:** Theme — globals.css light theme + Google Fonts
+3. **Etap 2:** UI Components — ui.tsx light theme for all components
+
+## Next Steps (Etap 3+)
+
+1. Restyle /student (Today) page — match design/today_mentora/screen.png
+2. Restyle /student/tutor, /student/assignments, /student/practice
+3. Restyle teacher pages
+4. Final verification at 1440px & 390px viewports
+5. All routes tested and functional
+
+## Remaining Issues
+
+- SVG logo color (#8b7bff) — need to update to match accent (#1b4332)
+- Need to verify Shell.tsx and other large components for light theme compatibility
+- May need modal/dropdown refinements after testing real page layouts
