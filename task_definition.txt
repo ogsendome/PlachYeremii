@@ -1,0 +1,4 @@
+1. AI in Education: Raising the Bar
+Task Build a working AI-powered prototype that improves the quality of education by helping students learn more effectively or enabling teachers to provide better support.
+Example A tutor that never gives the answer away An AI assistant for programming exercises that guides students using the Socratic method: it asks questions and offers step-by-step hints (hint level 1, 2, 3), but never writes out the finished code. Within 24 hours, a web interface and a single assignment with tests are enough. Bonus: the teacher can see where students get stuck most often.
+Domains Education, personalized learning, AI tutoring, adaptive practice, automated feedback, student assessment and teacher assistance. Choose the educational challenge and approach; the core stays the same.
