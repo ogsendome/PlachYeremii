@@ -1,0 +1,15 @@
+# secrets
+perun.env
+*.env
+.env*
+# deps / build
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# local data
+data/*.db
+data/*.db-*
+data/uploads/
+.next-build/
