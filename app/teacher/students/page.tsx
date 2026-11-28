@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NoClass } from "@/components/NoClass";
 import { ArrowRight, Hand } from "lucide-react";
 import { teacherContext } from "@/lib/teacher";
 import { classOverview } from "@/lib/queries";
@@ -15,7 +16,7 @@ function ago(t: number) {
 
 export default async function Students() {
   const { classId, cls } = await teacherContext();
-  if (!classId) return null;
+  if (!classId) return <NoClass page="Your students" />;
   const o = classOverview(classId);
   const helpBy = new Set(o.help.map((h) => h.student_id));
   const rows = [...o.students].sort((a, b) => Number(helpBy.has(b.id)) - Number(helpBy.has(a.id)) || b.flags.length - a.flags.length || a.name.localeCompare(b.name));

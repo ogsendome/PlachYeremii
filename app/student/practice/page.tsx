@@ -55,6 +55,7 @@ export default async function Practice() {
         </section>
       )}
 
+      {skills.length > 0 && (
       <section className="mb-8">
         <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">Quick quiz by topic</div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -69,6 +70,9 @@ export default async function Practice() {
         </div>
       </section>
 
+      )}
+
+      {skills.length > 0 && (
       <section className="mb-8">
         <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">Measure your progress</div>
         <Card className="p-5">
@@ -93,6 +97,7 @@ export default async function Practice() {
           </div>
         </Card>
       </section>
+      )}
 
       {mine.length > 0 && (
         <section>

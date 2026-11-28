@@ -1,20 +1,31 @@
 import { teacherContext } from "@/lib/teacher";
+import { NoClass } from "@/components/NoClass";
 import { classOverview } from "@/lib/queries";
-import { Empty, PageHeader } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
+import { get } from "@/lib/db";
+import { GetStarted } from "./GetStarted";
 import { OverviewClient } from "./OverviewClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function TeacherHome() {
   const { classId, cls } = await teacherContext();
-  if (!classId || !cls) return <Empty title="Create your first class" text="Use the class switcher in the sidebar." />;
+  if (!classId || !cls) return <NoClass />;
   const o = classOverview(classId);
   const avg = o.students.length ? o.students.reduce((a, s) => a + s.avg, 0) / o.students.length : 0;
   return (
     <div>
       <PageHeader eyebrow={`Join code · ${cls.join_code}`} title={cls.name} subtitle={`${o.students.length} students · ${o.activeWeek} active this week · ${o.weekAttempts} answers and code runs in the last 7 days`} />
       {o.students.length === 0 ? (
-        <Empty title="No students yet" text={`Share the join code ${cls.join_code} with your class. Students enter it on their Today page.`} />
+        <GetStarted
+          joinCode={cls.join_code}
+          steps={{
+            materials: (get<{ c: number }>("SELECT COUNT(*) c FROM materials WHERE class_id = ?", classId)?.c ?? 0) > 0,
+            assignments: o.assignments.length > 0,
+            questions: (get<{ c: number }>("SELECT COUNT(*) c FROM items WHERE class_id = ?", classId)?.c ?? 0) > 0,
+            skills: o.skills.length,
+          }}
+        />
       ) : (
         <OverviewClient
           classId={classId}

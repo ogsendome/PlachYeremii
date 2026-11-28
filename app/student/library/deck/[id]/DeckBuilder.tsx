@@ -15,14 +15,15 @@ export function DeckBuilder({ skills }: { skills: { id: string; name: string }[]
   const [fb, setFb] = useState<Fb | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const topic = skills.find((s) => s.id === skillId)?.name ?? "";
+  const [freeTopic, setFreeTopic] = useState("");
+  const topic = skills.find((s) => s.id === skillId)?.name ?? freeTopic;
 
   const upd = (k: number, patch: Partial<{ title: string; body: string }>) => setSlides((s) => s.map((x, i) => (i === k ? { ...x, ...patch } : x)));
   const check = async () => {
     setBusy(true);
     setErr(null);
     try {
-      setFb(await api<Fb>("/api/presentation/feedback", { topic, skillId, slides }));
+      setFb(await api<Fb>("/api/presentation/feedback", { topic, skillId: skillId || null, slides }));
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -42,13 +43,17 @@ export function DeckBuilder({ skills }: { skills: { id: string; name: string }[]
 
       <div className="mt-6 mb-4">
         <div className="mb-1.5 text-[12.5px] text-muted">Topic</div>
-        <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
-          {skills.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </Select>
+        {skills.length ? (
+          <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+            {skills.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </Select>
+        ) : (
+          <Input placeholder="What is your presentation about?" value={freeTopic} onChange={(e) => setFreeTopic(e.target.value)} />
+        )}
       </div>
 
       <div className="space-y-3">
@@ -80,7 +85,7 @@ export function DeckBuilder({ skills }: { skills: { id: string; name: string }[]
       </button>
 
       {err && <p className="mt-4 text-sm text-bad">{err}</p>}
-      <Button size="lg" className="mt-5 w-full" onClick={check} loading={busy}>
+      <Button size="lg" className="mt-5 w-full" onClick={check} loading={busy} disabled={!topic.trim()}>
         <Sparkles className="h-4 w-4" /> Get feedback
       </Button>
 

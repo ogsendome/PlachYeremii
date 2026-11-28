@@ -1,4 +1,5 @@
 import { all, j } from "@/lib/db";
+import { NoClass } from "@/components/NoClass";
 import { teacherContext } from "@/lib/teacher";
 import { ContentClient } from "./ContentClient";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function Content({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { user, classId } = await teacherContext();
   const sp = await searchParams;
-  if (!classId) return null;
+  if (!classId) return <NoClass page="Materials, questions and lessons" />;
   const pending = all<{ id: string; set_id: string | null; skill_id: string | null; type: string; prompt: string; answer: string; options_json: string | null; explanation: string | null; source: string | null }>(
     "SELECT id, set_id, skill_id, type, prompt, answer, options_json, explanation, source FROM items WHERE class_id = ? AND approved = 0 ORDER BY created_at DESC",
     classId,

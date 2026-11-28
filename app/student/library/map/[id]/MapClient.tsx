@@ -14,6 +14,8 @@ type Fb = { score: number; good: string[]; missing: string[]; wrong: string[]; q
 
 export function MapBuilder({ skills }: { skills: { id: string; name: string }[] }) {
   const [skillId, setSkillId] = useState(skills[0]?.id ?? "");
+  const [freeTopic, setFreeTopic] = useState("");
+  const topic = skills.find((s) => s.id === skillId)?.name ?? freeTopic;
   const [nodes, setNodes] = useState<CMNode[]>([]);
   const [links, setLinks] = useState<CMLink[]>([]);
   const [label, setLabel] = useState("");
@@ -46,7 +48,7 @@ export function MapBuilder({ skills }: { skills: { id: string; name: string }[] 
     setBusy(true);
     setErr(null);
     try {
-      setFb(await api<Fb>("/api/concept-map/check", { topic: skills.find((s) => s.id === skillId)?.name, skillId, nodes, links }));
+      setFb(await api<Fb>("/api/concept-map/check", { topic, skillId: skillId || null, nodes, links }));
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -75,13 +77,17 @@ export function MapBuilder({ skills }: { skills: { id: string; name: string }[] 
         </Card>
         <div className="space-y-4">
           <Card className="space-y-3 p-4">
-            <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
-              {skills.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </Select>
+            {skills.length ? (
+              <Select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+                {skills.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </Select>
+            ) : (
+              <Input placeholder="Topic of your map" value={freeTopic} onChange={(e) => setFreeTopic(e.target.value)} />
+            )}
             <div className="flex gap-2">
               <Input placeholder="New concept" value={label} onChange={(e) => setLabel(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
               <Button size="icon" onClick={add} aria-label="Add concept">
@@ -109,7 +115,7 @@ export function MapBuilder({ skills }: { skills: { id: string; name: string }[] 
               </button>
             )}
           </Card>
-          <Button className="w-full" onClick={check} loading={busy} disabled={nodes.length < 2}>
+          <Button className="w-full" onClick={check} loading={busy} disabled={nodes.length < 2 || !topic.trim()}>
             <Sparkles className="h-4 w-4" /> Check my map
           </Button>
           {err && <p className="text-sm text-bad">{err}</p>}

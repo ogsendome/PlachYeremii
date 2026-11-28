@@ -18,6 +18,13 @@ export default async function Roadmap() {
       </div>
     );
   const skills = studentSkillStates(user.id, classId);
+  if (!skills.length)
+    return (
+      <div className="mx-auto max-w-3xl">
+        <PageHeader title="Roadmap" />
+        <Empty title="No skills in this class yet" text="Your roadmap appears once your teacher adds skills (for example by uploading course material)." />
+      </div>
+    );
   const rm = get<{ goal: string; target_date: string; plan_json: string; updated_at: number }>("SELECT * FROM roadmaps WHERE student_id = ?", user.id);
   const mastered = skills.filter((s) => s.status === "mastered").length;
   return (
