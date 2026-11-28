@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { seed } from "./seed";
+import { addSkillsToClass } from "./skills";
 
 const DB_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DB_DIR, "mentora.db");
@@ -38,11 +39,45 @@ CREATE INDEX IF NOT EXISTS idx_messages_chat ON messages(chat_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_chunks_material ON chunks(material_id);
 `;
 
-type G = typeof globalThis & { __mentoraDb?: DatabaseSync };
+type G = typeof globalThis & { __mentoraDb?: DatabaseSync; __mentoraMig?: number };
+
+const MIGRATION_VERSION = 3;
+
+/** Idempotent upgrades for databases created by earlier versions (keeps existing demo data). */
+function migrate(d: DatabaseSync) {
+  const cols = (t: string) => (d.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).map((c) => c.name);
+  // v2: concept maps can belong to a class; students remember their active class
+  if (!cols("concept_maps").includes("class_id")) d.exec("ALTER TABLE concept_maps ADD COLUMN class_id TEXT");
+  d.exec("CREATE TABLE IF NOT EXISTS user_prefs (user_id TEXT, key TEXT, value TEXT, PRIMARY KEY (user_id, key))");
+  // v2: every class needs a skill map (older seeds created class 10A without one)
+  const template = d.prepare("SELECT class_id FROM skills GROUP BY class_id ORDER BY COUNT(*) DESC LIMIT 1").get() as { class_id: string } | undefined;
+  if (template) {
+    const empty = d.prepare("SELECT id FROM classes WHERE id NOT IN (SELECT DISTINCT class_id FROM skills)").all() as { id: string }[];
+    for (const c of empty) {
+      d.prepare("INSERT INTO skills SELECT id, ?, name, description, col, row, ord FROM skills WHERE class_id = ?").run(c.id, template.class_id);
+      d.prepare("INSERT INTO skill_edges SELECT ?, from_id, to_id FROM skill_edges WHERE class_id = ?").run(c.id, template.class_id);
+    }
+  }
+  // v3: skills extracted from earlier teacher uploads join their class skill map (idempotent: matched by name)
+  const mats = d.prepare("SELECT class_id, skills_json FROM materials WHERE class_id IS NOT NULL AND skills_json IS NOT NULL").all() as { class_id: string; skills_json: string }[];
+  for (const m of mats) {
+    let names: string[] = [];
+    try {
+      names = JSON.parse(m.skills_json);
+    } catch {}
+    if (Array.isArray(names) && names.length) addSkillsToClass(d, m.class_id, names.map((name) => ({ name: String(name) })));
+  }
+}
 
 export function db(): DatabaseSync {
   const g = globalThis as G;
-  if (g.__mentoraDb) return g.__mentoraDb;
+  if (g.__mentoraDb) {
+    if (g.__mentoraMig !== MIGRATION_VERSION) {
+      migrate(g.__mentoraDb);
+      g.__mentoraMig = MIGRATION_VERSION;
+    }
+    return g.__mentoraDb;
+  }
   fs.mkdirSync(DB_DIR, { recursive: true });
   const fresh = !fs.existsSync(DB_FILE);
   const d = new DatabaseSync(DB_FILE);
@@ -51,6 +86,8 @@ export function db(): DatabaseSync {
   g.__mentoraDb = d;
   const hasUsers = (d.prepare("SELECT COUNT(*) AS c FROM users").get() as any).c > 0;
   if (fresh || !hasUsers) seed(d);
+  migrate(d);
+  g.__mentoraMig = MIGRATION_VERSION;
   return d;
 }
 

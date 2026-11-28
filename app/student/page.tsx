@@ -43,6 +43,13 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
 
       {(sp.join || !classId) && <JoinClass />}
 
+      {classId && tasks.length === 0 && (
+        <Card className="p-6 text-center animate-rise">
+          <div className="text-[15px] font-medium">Nothing assigned in this class yet</div>
+          <p className="mt-1 text-[13.5px] text-muted">When your teacher adds assignments or quizzes they'll show up here. Meanwhile, the Tutor and Practice are always open.</p>
+        </Card>
+      )}
+
       {first && first.kind !== "join" && (
         <section className="animate-rise" style={{ animationDelay: "50ms" }}>
           <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">Up next</div>

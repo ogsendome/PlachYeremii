@@ -138,6 +138,7 @@ export function CreateModal({
           </label>
         )}
         {teacher && (kind === "flashcards" || kind === "quiz") && <p className="text-[12px] text-muted">Generated questions go to your review queue. Students only see them after you approve them.</p>}
+        {teacher && (kind === "presentation" || kind === "conceptmap") && <p className="text-[12px] text-muted">It opens when it's ready, and students in this class can find it in their Library.</p>}
         {err && <p className="text-sm text-bad">{err}</p>}
         <Button className="w-full" onClick={go} loading={busy} disabled={source === "topic" && !topic.trim()}>
           {busy ? "Creating" : "Create"}
