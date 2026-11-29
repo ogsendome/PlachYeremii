@@ -21,7 +21,7 @@ Tick each box when the **expected result** happens. If something else happens, f
 | **Blank teacher** | New Teacher | No classes |
 
 - Switch account: avatar (bottom-left; top-right on phones) → **Switch role**.
-- Start over: avatar → **Reset demo data**. ⚠️ This resets **everything**: all accounts, including the blank ones, and anything anyone uploaded. If several testers share one running server, agree before resetting.
+- Reset is disabled by default. On a disposable test server, explicitly set `ENABLE_DEMO_RESET=true` in the server environment; only the teacher avatar menu then offers **Reset demo data**. Anonymous and student calls must fail. ⚠️ Reset deletes all accounts' changes and uploads; never use it on a shared server without agreement.
 - AI answers take ~1–10 s. A message like "The AI is busy right now" can appear under heavy load; wait a moment and retry. If it keeps happening, report it.
 
 ---
@@ -58,7 +58,7 @@ Tick each box when the **expected result** happens. If something else happens, f
 
 ### A4. Assignments: the core "never gives the answer" loop
 Use **Sum of even numbers** (Socratic only).
-- [ ] The editor loads with starter code; the status reads "Python ready".
+- [ ] The editor loads with starter code; the status reads "Python ready". Completion is verified on the server, which requires sandboxed Chrome on the Node host (see README).
 - [ ] Click **Run tests** without editing → choose a confidence level. Expected: "x/5 passing", plus a tutor question in the side panel.
 - [ ] Write buggy code (put `total = 0` **inside** the loop), run, choose **Certain**. Expected: some tests fail and show "expected …, got …", the tutor asks about the accumulator, and an amber "You were certain…" (hypercorrection) note appears.
 - [ ] **Hint ladder**: before any run all hints are locked. After 1 run Hint 1 unlocks, after 2 runs Hint 2, after 3 runs Hint 3. Hint 3 shows an example on a **different** problem.
@@ -75,6 +75,11 @@ Use **Sum of even numbers** (Socratic only).
 - [ ] Use `print` instead of `return`. Expected: the "Returns (not prints)" test fails and the printed output is shown.
 - [ ] Fix the code so all tests pass. Expected: **All tests pass!** with the mastery bar animating from before to after, then the exit ticket (fill it in → "Send to teacher"), then the "explain your solution to Sam" button.
 - [ ] Leave the page and come back. Expected: your code is still there (autosave). **Reset** restores the starter code.
+- [ ] Edit code and immediately leave/reload before the debounce expires. Expected: the latest local draft is recovered, then saved to the server. Test an empty editor too.
+- [ ] Abort the `/save` request or disconnect. Expected: visible unsaved/server-save-failed state; reload keeps the local draft; **Retry save** succeeds after reconnecting. An older verification response must not overwrite a more recent draft.
+- [ ] Send incorrect code with invented `results: [{"name":"fake","passed":true}]`. Expected: the server runs canonical tests and does not mark it completed. Send correct code with fake failures: canonical results still prevail.
+- [ ] Try to save/attempt/help/hint/chat/submit an exit ticket for another class's assignment. Expected: 404, with no progress or message writes.
+- [ ] Test imports, private/dunder access, file reads and `eval` in submitted code. Expected: verification rejects them. An infinite loop times out; the next valid verification still works. If Chrome is unavailable, expect 503 with no trusted completion recorded.
 - [ ] Also solve **Find the largest (no max!)**: using `max()` must fail the "No max() used" test, and starting with `best = 0` must fail "All negative".
 - [ ] Phone width: **Code / Tutor** tabs switch the panels.
 

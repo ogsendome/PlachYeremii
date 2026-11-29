@@ -10,6 +10,7 @@ export default async function TeacherLayout({ children }: { children: React.Reac
   return (
     <Shell
       role="teacher"
+      allowDemoReset={process.env.ENABLE_DEMO_RESET === "true"}
       user={user}
       classes={classes}
       classId={classId}

@@ -5,6 +5,8 @@ import { recordAttempt, scheduleReview } from "@/lib/learning";
 import { allowedHint, assignmentSecret, progressFor } from "@/lib/tutor";
 import { tagCodePrompt } from "@/lib/prompts";
 import { bad, ok, route } from "@/lib/api";
+import { requireAssignmentAccess } from "@/lib/assignment-access";
+import { verifyPython, type PythonTest } from "@/lib/python-grader";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,10 +16,16 @@ type Result = { name: string; passed: boolean; error?: string | null };
 export const POST = route(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const user = await apiUser("student");
   const { id } = await ctx.params;
+  requireAssignmentAccess(user.id, id);
   const a = assignmentSecret(id);
   if (!a) return bad("Assignment not found", 404);
-  const { code, results, confidence, durationS } = (await req.json()) as { code: string; results: Result[]; confidence?: number | null; durationS?: number };
-  if (typeof code !== "string" || !Array.isArray(results)) return bad("Invalid attempt");
+  const { code, confidence, durationS } = await req.json();
+  if (typeof code !== "string" || code.length > 20000) return bad("Invalid code (maximum 20,000 characters)");
+  if (confidence != null && (!Number.isInteger(confidence) || confidence < 1 || confidence > 4)) return bad("Invalid confidence");
+  if (durationS != null && (!Number.isFinite(durationS) || durationS < 0)) return bad("Invalid duration");
+  const codeAtStart = progressFor(user.id, a.id)?.code ?? null;
+  const assignment = get<{ tests_json: string }>("SELECT tests_json FROM assignments WHERE id = ?", id)!;
+  const results: Result[] = await verifyPython(code, JSON.parse(assignment.tests_json) as PythonTest[]);
 
   const now = Date.now();
   const prev = progressFor(user.id, a.id);
@@ -31,8 +39,8 @@ export const POST = route(async (req: Request, ctx: { params: Promise<{ id: stri
     run("INSERT INTO assignment_progress VALUES (?,?,?,?,?,?,?,?,?,?,?)", user.id, a.id, code, allPassed ? "completed" : "in_progress", 1, 0, null, passed, total, now, allPassed ? now : null);
   } else {
     run(
-      "UPDATE assignment_progress SET code = ?, attempts = attempts + 1, passed = ?, total = ?, status = ?, completed_at = COALESCE(completed_at, ?) WHERE student_id = ? AND assignment_id = ?",
-      code, passed, total, allPassed || wasCompleted ? "completed" : "in_progress", allPassed ? now : null, user.id, a.id,
+      "UPDATE assignment_progress SET code = CASE WHEN code IS ? OR code = ? THEN ? ELSE code END, attempts = attempts + 1, passed = ?, total = ?, status = ?, completed_at = COALESCE(completed_at, ?) WHERE student_id = ? AND assignment_id = ?",
+      codeAtStart, code, code, passed, total, allPassed || wasCompleted ? "completed" : "in_progress", allPassed ? now : null, user.id, a.id,
     );
   }
   const hintLevel = prev?.hint_level ?? 0;
@@ -79,6 +87,8 @@ export const POST = route(async (req: Request, ctx: { params: Promise<{ id: stri
   const label = diagnosis?.misconception ? get<{ label: string }>("SELECT label FROM misconceptions WHERE tag = ?", diagnosis.misconception)?.label : null;
   const mastery = m ?? { before: get<{ p: number }>("SELECT p FROM mastery WHERE student_id = ? AND skill_id = ?", user.id, a.skill_id)?.p ?? 0.2, after: null };
   return ok({
+    verified: true,
+    results,
     allPassed,
     passed,
     total,

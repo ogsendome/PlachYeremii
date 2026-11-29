@@ -4,6 +4,7 @@ import { apiUser } from "@/lib/session";
 import { allowedHint, assignmentSecret, guard } from "@/lib/tutor";
 import { hintPrompt } from "@/lib/prompts";
 import { bad, ok, route } from "@/lib/api";
+import { requireAssignmentAccess } from "@/lib/assignment-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 export const POST = route(async (req: Request) => {
   const user = await apiUser("student");
   const { assignmentId, level, code, tests } = await req.json();
+  requireAssignmentAccess(user.id, assignmentId);
   const a = assignmentSecret(assignmentId);
   if (!a) return bad("Assignment not found", 404);
   const lv = Number(level);

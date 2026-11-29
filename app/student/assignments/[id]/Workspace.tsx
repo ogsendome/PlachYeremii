@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
 import { usePython, type RunOutput } from "@/lib/usePython";
+import { useAssignmentDraft } from "@/lib/useAssignmentDraft";
 import { HINT_LEVELS } from "@/lib/mastery";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Markdown } from "@/components/Markdown";
@@ -37,10 +38,12 @@ const CONF = [
   { v: 4, label: "Certain" },
 ];
 
-export function Workspace({ a, initialCode, initial, chatId: initialChatId, messages: initialMessages }: { a: A; initialCode: string; initial: Init; chatId: string | null; messages: ChatMsg[] }) {
+export function Workspace({ a, studentId, initialCode, initial, chatId: initialChatId, messages: initialMessages }: { a: A; studentId: string; initialCode: string; initial: Init; chatId: string | null; messages: ChatMsg[] }) {
   const router = useRouter();
   const py = usePython();
-  const [code, setCode] = useState(initialCode);
+  const draft = useAssignmentDraft(studentId, a.id, initialCode);
+  const { code } = draft;
+  const setCode = (value: string) => { draft.setCode(value); setOut(null); };
   const [out, setOut] = useState<RunOutput | null>(null);
   const [asking, setAsking] = useState(false);
   const [running, setRunning] = useState(false);
@@ -62,13 +65,6 @@ export function Workspace({ a, initialCode, initial, chatId: initialChatId, mess
   const started = useRef(Date.now());
   const bottom = useRef<HTMLDivElement>(null);
 
-  // autosave drafts
-  useEffect(() => {
-    if (code === initialCode) return;
-    const t = setTimeout(() => api(`/api/assignments/${a.id}/save`, { code }).catch(() => {}), 1200);
-    return () => clearTimeout(t);
-  }, [code, a.id, initialCode]);
-
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
@@ -83,9 +79,9 @@ export function Workspace({ a, initialCode, initial, chatId: initialChatId, mess
     setErr(null);
     const o = await py.run(code, a.tests);
     setOut(o);
-    setRunning(false);
     try {
       const r = await api<{
+        results: RunOutput["results"];
         allPassed: boolean;
         firstCompletion: boolean;
         attempts: number;
@@ -97,6 +93,11 @@ export function Workspace({ a, initialCode, initial, chatId: initialChatId, mess
       }>(`/api/assignments/${a.id}/attempt`, { code, results: o.results, confidence, durationS: Math.round((Date.now() - started.current) / 1000) });
       setAttempts(r.attempts);
       setAllowed(r.hintAllowed);
+      if (!draft.isCurrent(code)) {
+        setNotice({ tone: "warn", text: "Your code changed while the previous version was being verified. Run tests again for the latest version." });
+        return;
+      }
+      setOut({ ...o, results: r.results });
       if (r.allPassed) {
         if (r.firstCompletion) {
           setCompleted(true);
@@ -109,6 +110,8 @@ export function Workspace({ a, initialCode, initial, chatId: initialChatId, mess
       }
     } catch (e) {
       setErr((e as Error).message);
+    } finally {
+      setRunning(false);
     }
   };
 
@@ -277,12 +280,17 @@ export function Workspace({ a, initialCode, initial, chatId: initialChatId, mess
                 <RotateCcw className="h-3 w-3" /> Reset
               </button>
             </div>
+            <div role="status" aria-live="polite" className={clsx("flex flex-wrap items-center gap-2 border-b border-line-soft px-4 py-2 text-[12px]", draft.status === "error" || !draft.localSafe ? "text-warn" : "text-muted")}>
+              {draft.recovered && <span>Recovered an unsaved draft from this device.</span>}
+              <span>{draft.status === "error" ? (draft.localSafe ? "Server save failed. Unsaved changes are stored on this device." : "Save failed. Changes are not saved on this device.") : draft.status === "saved" ? "Saved to server" : draft.localSafe ? "Unsaved changes stored on this device. Saving to server…" : "Unsaved changes. Local recovery is unavailable."}</span>
+              {draft.status === "error" && <button type="button" onClick={draft.retry} className="font-medium underline">Retry save</button>}
+            </div>
             <div className="bg-bg-soft/60">
               <CodeEditor value={code} onChange={setCode} />
             </div>
             <div className="relative flex items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
               <span className="text-[12px] text-faint">
-                {py.status === "loading" ? "Loading Python (first time only)…" : py.status === "error" ? "Python failed to load. Check your connection." : "Python ready · tests run in your browser"}
+                {running ? "Running tests and verifying on the server…" : py.status === "loading" ? "Loading Python (first time only)…" : py.status === "error" ? "Python failed to load. Check your connection." : "Python ready · server verifies completion"}
               </span>
               <Button onClick={() => setAsking((s) => !s)} loading={running} disabled={py.status === "error"}>
                 <Play className="h-4 w-4" /> Run tests
