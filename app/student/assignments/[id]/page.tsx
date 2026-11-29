@@ -18,8 +18,9 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
   const help = !!get("SELECT 1 FROM help_requests WHERE student_id = ? AND assignment_id = ? AND status = 'open'", user.id, id);
   return (
     <Workspace
+      studentId={user.id}
       a={{ id: a.id, title: a.title, promptMd: a.promptMd, starter: a.starter, tests: a.tests, policy: a.policy, dueAt: a.dueAt, skillId: a.skillId, skillName: skill?.name ?? a.skillId }}
-      initialCode={prog?.code || a.starter}
+      initialCode={prog?.code ?? a.starter}
       initial={{
         attempts: prog?.attempts ?? 0,
         hintLevelUsed: prog?.hint_level ?? 0,

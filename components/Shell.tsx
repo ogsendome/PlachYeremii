@@ -36,6 +36,7 @@ export function Shell({
   classes,
   classId,
   className,
+  allowDemoReset = false,
 }: {
   role: "student" | "teacher";
   user: { name: string; color: string };
@@ -44,6 +45,7 @@ export function Shell({
   classes?: { id: string; name: string; join_code: string }[];
   classId?: string | null;
   className?: string | null;
+  allowDemoReset?: boolean;
 }) {
   const path = usePathname();
   const router = useRouter();
@@ -106,7 +108,7 @@ export function Shell({
         )}
 
         <div className="mt-auto">
-          <UserMenu user={user} role={role} onDone={() => router.refresh()} />
+          <UserMenu user={user} role={role} allowDemoReset={allowDemoReset} onDone={() => router.refresh()} />
         </div>
       </aside>
 
@@ -120,7 +122,7 @@ export function Shell({
               <Headphones className="h-5 w-5" />
             </Link>
           )}
-          <UserMenu user={user} role={role} compact onDone={() => router.refresh()} extra={nav.slice(5)} />
+          <UserMenu user={user} role={role} allowDemoReset={allowDemoReset} compact onDone={() => router.refresh()} extra={nav.slice(5)} />
         </div>
       </div>
 
@@ -270,7 +272,7 @@ function ClassSwitcher({ classes, classId }: { classes: { id: string; name: stri
   );
 }
 
-function UserMenu({ user, role, compact, onDone, extra = [] }: { user: { name: string; color: string }; role: string; compact?: boolean; onDone: () => void; extra?: NavItem[] }) {
+function UserMenu({ user, role, compact, onDone, extra = [], allowDemoReset = false }: { user: { name: string; color: string }; role: string; compact?: boolean; onDone: () => void; extra?: NavItem[]; allowDemoReset?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -316,9 +318,9 @@ function UserMenu({ user, role, compact, onDone, extra = [] }: { user: { name: s
           <button onClick={logout} className="flex w-full items-center gap-2.5 px-3 py-2 text-[13px] text-fg-soft hover:bg-surface-3">
             <LogOut className="h-4 w-4" /> {busy === "out" ? "Switching…" : "Switch role"}
           </button>
-          <button onClick={reset} className="flex w-full items-center gap-2.5 px-3 py-2 text-[13px] text-fg-soft hover:bg-surface-3">
+          {allowDemoReset && role === "teacher" && <button onClick={reset} className="flex w-full items-center gap-2.5 px-3 py-2 text-[13px] text-fg-soft hover:bg-surface-3">
             <RotateCcw className="h-4 w-4" /> {busy === "reset" ? "Resetting…" : "Reset demo data"}
-          </button>
+          </button>}
           <div className="border-t border-line px-3 py-2 text-[11px] text-faint">
             <MessageSquareText className="mr-1 inline h-3 w-3" /> AI: DeepSeek V4.1 Flash
           </div>
