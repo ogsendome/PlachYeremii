@@ -20,13 +20,24 @@ function Dropdown<T extends string>({ value, options, onChange, label, align = "
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const h = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        e.preventDefault();
+        setOpen(false);
+        ref.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      }
+    };
     document.addEventListener("mousedown", h);
-    return () => document.removeEventListener("mousedown", h);
-  }, []);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", h);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
   const cur = options.find((o) => o.id === value);
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen((o) => !o)} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
+      <button aria-expanded={open} onClick={() => setOpen((o) => !o)} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
         <span className="text-faint">{label}</span> <span className="font-medium text-fg-soft">{cur?.label}</span> <ChevronDown className="h-3.5 w-3.5" />
       </button>
       {open && (

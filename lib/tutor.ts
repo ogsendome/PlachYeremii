@@ -5,6 +5,7 @@ import { autoMode, maxHintAllowed, type TutorMode } from "./mastery";
 import { guardrailPrompt, tutorSystemPrompt } from "./prompts";
 import { formatHits, search, type Hit } from "./rag";
 import { getMastery, pastMisconceptions } from "./queries";
+import { requireAssignmentAccess } from "./assignment-access";
 
 export type Citation = { n: number; title: string; page: number; heading: string | null; snippet: string };
 export type GuardInfo = { checked: boolean; leaked: boolean; regenerated: number; reason?: string };
@@ -117,6 +118,7 @@ export async function tutorTurn(o: {
   displayMessage?: string | null;
 }) {
   const now = Date.now();
+  if (o.assignmentId) requireAssignmentAccess(o.student.id, o.assignmentId);
   const a = o.assignmentId ? assignmentSecret(o.assignmentId) : null;
   let chatId = o.chatId ?? null;
   if (!chatId && a) chatId = get<{ id: string }>("SELECT id FROM chats WHERE student_id = ? AND assignment_id = ?", o.student.id, a.id)?.id ?? null;

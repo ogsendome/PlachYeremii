@@ -1,10 +1,12 @@
 import { get, run, uid } from "@/lib/db";
 import { apiUser } from "@/lib/session";
 import { bad, ok, route } from "@/lib/api";
+import { requireAssignmentAccess } from "@/lib/assignment-access";
 
 export const POST = route(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const user = await apiUser("student");
   const { id } = await ctx.params;
+  requireAssignmentAccess(user.id, id);
   const a = get<{ skill_id: string }>("SELECT skill_id FROM assignments WHERE id = ?", id);
   if (!a) return bad("Assignment not found", 404);
   const { message } = await req.json();
